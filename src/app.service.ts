@@ -1,8 +1,15 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 
 @Injectable()
 export class AppService {
+  constructor(private configService: ConfigService){}
+
+
   getHello(): string {
-    return 'Hello World!';
+    // const appName = this.configService.get<string>('APP_NAME', 'default');
+    const appName = this.configService.get<string>('appName');
+    console.log(appName);
+    return `Hello World! ${appName}`;
   }
 }
